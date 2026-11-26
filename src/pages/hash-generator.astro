@@ -1,0 +1,247 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ToolCard from '../components/ToolCard.astro';
+---
+<BaseLayout
+  title="Hash Generator & Decrypter — MD5, SHA-1, SHA-256"
+  description="Free online hash generator and weak password cracker. Generate MD5, SHA-1, SHA-256, SHA-512 hashes and lookup common password hashes."
+  lang="en"
+>
+  <Header lang="en" />
+
+  <main class="mx-auto max-w-5xl px-4 py-12 md:py-20">
+    
+    <nav class="mb-8 text-sm text-gray-500 dark:text-gray-400">
+      <a href="/" class="hover:text-indigo-600">Home</a>
+      <span class="mx-2">/</span>
+      <a href="/developer-tools" class="hover:text-indigo-600">Developer Tools</a>
+      <span class="mx-2">/</span>
+      <span class="text-gray-900 dark:text-gray-100">Hash Tool</span>
+    </nav>
+
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold tracking-tight text-gray-900 dark:text-white">Hash Generator & Decrypter</h1>
+      <p class="mt-2 text-gray-600 dark:text-gray-400">
+        Generate standard hashes or lookup common weak password hashes.
+      </p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="mb-6 flex gap-2 border-b border-gray-200 dark:border-gray-800">
+      <button id="tab-gen" class="border-b-2 border-indigo-600 px-4 py-2 text-sm font-medium text-indigo-600 dark:border-indigo-400 dark:text-indigo-400">Generate Hash</button>
+      <button id="tab-crack" class="border-b-2 border-transparent px-4 py-2 text-sm font-medium text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200">Decrypt Hash (Lookup)</button>
+    </div>
+
+    <!-- Generate Panel -->
+    <div id="panel-gen" class="grid gap-6 lg:grid-cols-2">
+      <div class="flex flex-col rounded-xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900">
+        <div class="flex items-center justify-between border-b border-gray-200 bg-gray-50 px-4 py-3 dark:border-gray-800 dark:bg-gray-900/50">
+          <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Input Text</span>
+          <button id="clear-btn" class="text-xs text-red-500 hover:underline">Clear</button>
+        </div>
+        <textarea id="hash-input" class="h-[400px] w-full resize-none bg-transparent p-4 font-mono text-sm leading-relaxed outline-none placeholder:text-gray-400 dark:text-gray-100" placeholder="Type or paste text here..."></textarea>
+      </div>
+
+      <div class="flex flex-col gap-4">
+        <div class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+          <div class="mb-2 flex items-center justify-between">
+            <span class="text-sm font-bold text-gray-700 dark:text-gray-300">MD5</span>
+            <button class="copy-btn text-xs text-indigo-600 hover:underline" data-target="hash-md5">Copy</button>
+          </div>
+          <div id="hash-md5" class="break-all rounded-md bg-gray-50 p-2 font-mono text-sm text-gray-800 dark:bg-gray-800 dark:text-gray-200">-</div>
+        </div>
+        <div class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+          <div class="mb-2 flex items-center justify-between">
+            <span class="text-sm font-bold text-gray-700 dark:text-gray-300">SHA-1</span>
+            <button class="copy-btn text-xs text-indigo-600 hover:underline" data-target="hash-sha1">Copy</button>
+          </div>
+          <div id="hash-sha1" class="break-all rounded-md bg-gray-50 p-2 font-mono text-sm text-gray-800 dark:bg-gray-800 dark:text-gray-200">-</div>
+        </div>
+        <div class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+          <div class="mb-2 flex items-center justify-between">
+            <span class="text-sm font-bold text-gray-700 dark:text-gray-300">SHA-256</span>
+            <button class="copy-btn text-xs text-indigo-600 hover:underline" data-target="hash-sha256">Copy</button>
+          </div>
+          <div id="hash-sha256" class="break-all rounded-md bg-gray-50 p-2 font-mono text-sm text-gray-800 dark:bg-gray-800 dark:text-gray-200">-</div>
+        </div>
+        <div class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+          <div class="mb-2 flex items-center justify-between">
+            <span class="text-sm font-bold text-gray-700 dark:text-gray-300">SHA-512</span>
+            <button class="copy-btn text-xs text-indigo-600 hover:underline" data-target="hash-sha512">Copy</button>
+          </div>
+          <div id="hash-sha512" class="break-all rounded-md bg-gray-50 p-2 font-mono text-sm text-gray-800 dark:bg-gray-800 dark:text-gray-200">-</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Crack Panel -->
+    <div id="panel-crack" class="hidden flex-col gap-4">
+      <div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+        <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">Input MD5 Hash to Lookup (32 chars)</label>
+        <input type="text" id="crack-input" placeholder="e.g. e10adc3949ba59abbe56e057f20f883e" class="w-full rounded-lg border border-gray-300 bg-transparent px-4 py-3 font-mono text-sm outline-none focus:border-indigo-500 dark:border-gray-700 dark:text-white" />
+        
+        <div class="mt-6 rounded-lg bg-indigo-50 p-4 text-center dark:bg-indigo-900/20">
+          <p class="text-sm text-gray-600 dark:text-gray-400 mb-2">Result</p>
+          <div id="crack-result" class="font-mono text-2xl font-bold text-indigo-600 dark:text-indigo-400">Waiting for input...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- How to use -->
+    <div class="mt-16 rounded-2xl border border-gray-200 bg-gray-50 p-6 dark:border-gray-800 dark:bg-gray-900/50">
+      <h2 class="mb-4 text-xl font-bold text-gray-900 dark:text-white">📖 How to use this tool</h2>
+      <div class="space-y-4 text-sm text-gray-600 dark:text-gray-400">
+        <p><strong>1. What is Hashing?</strong> Hashing is a one-way function. You cannot reverse it mathematically.</p>
+        <p><strong>2. How does decryption work?</strong> This tool uses a small built-in dictionary. If you input <code>e10adc...883e</code>, it looks it up and finds the original text <code>123456</code>. If the hash is for a strong password, it will fail.</p>
+      </div>
+    </div>
+
+    <!-- Related Tools -->
+    <div class="mt-16">
+      <h2 class="mb-5 text-xl font-bold text-gray-900 dark:text-gray-100">Related Tools</h2>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <ToolCard href="/password-generator" title="Password Generator" desc="Create strong and secure random passwords." icon="Key" />
+        <ToolCard href="/base64" title="Base64 Converter" desc="Convert text to and from Base64." icon="Binary" />
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="mt-16 space-y-4">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-gray-100">Frequently Asked Questions</h2>
+      <details class="group rounded-xl border border-gray-200 bg-white p-4 open:bg-gray-50 dark:border-gray-800 dark:bg-gray-900 dark:open:bg-gray-900/50">
+        <summary class="cursor-pointer list-none flex justify-between items-center font-medium text-gray-900 dark:text-gray-100">
+          <span>Can a hash be decrypted?</span>
+          <span class="text-gray-400 group-open:rotate-180 transition-transform">▼</span>
+        </summary>
+        <p class="mt-3 text-sm text-gray-600 dark:text-gray-400">No. Hashing is a one-way function. Online "MD5 decrypters" actually use massive databases (rainbow tables) to look up common passwords, they do not truly reverse the hash. Only weak passwords can be found this way.</p>
+      </details>
+      <details class="group rounded-xl border border-gray-200 bg-white p-4 open:bg-gray-50 dark:border-gray-800 dark:bg-gray-900 dark:open:bg-gray-900/50">
+        <summary class="cursor-pointer list-none flex justify-between items-center font-medium text-gray-900 dark:text-gray-100">
+          <span>Why does the same text always produce the same hash?</span>
+          <span class="text-gray-400 group-open:rotate-180 transition-transform">▼</span>
+        </summary>
+        <p class="mt-3 text-sm text-gray-600 dark:text-gray-400">Hash functions are deterministic. The same input will always produce the exact same output. This is why hashes are used to verify file integrity or password matching.</p>
+      </details>
+    </div>
+
+  </main>
+
+  <Footer lang="en" />
+
+  <script>
+    import CryptoJS from 'crypto-js';
+
+    const weakHashDB: Record<string, string> = {
+      "e10adc3949ba59abbe56e057f20f883e": "123456",
+      "21232f297a57a5a743894a0e4a801fc3": "admin",
+      "25d55ad283aa400af464c76d713c07ad": "12345678",
+      "e99a18c428cb38d5f260853678922e03": "abc123",
+      "5f4dcc3b5aa765d61d8327deb882cf99": "password",
+      "d0763edaa9d9bd2a9516280e9044d885": "1234567890",
+      "e807f1fcf82d132f9bb018ca6738a19f": "123456789",
+      "827ccb0eea8a706c4c34a16891f84e7b": "12345",
+      "202cb962ac59075b964b07152d234b70": "123",
+      "c33367701511b4f6020ec61ded352059": "654321",
+      "f379eaf3c831b04de153469d1bec345e": "666666",
+      "d41d8cd98f00b204e9800998ecf8427e": "(empty string)",
+      "fe31b47259c68827e8c07296de2f13f1": "qwerty",
+      "5d41402abc4b2a76b9719d911017c592": "hello",
+      "7c6a180b36896a0a8c02787eeafb0e4c": "test"
+    };
+
+    const tabGen = document.getElementById('tab-gen') as HTMLButtonElement;
+    const tabCrack = document.getElementById('tab-crack') as HTMLButtonElement;
+    const panelGen = document.getElementById('panel-gen') as HTMLDivElement;
+    const panelCrack = document.getElementById('panel-crack') as HTMLDivElement;
+
+    tabGen.addEventListener('click', () => {
+      tabGen.className = 'border-b-2 border-indigo-600 px-4 py-2 text-sm font-medium text-indigo-600 dark:border-indigo-400 dark:text-indigo-400';
+      tabCrack.className = 'border-b-2 border-transparent px-4 py-2 text-sm font-medium text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200';
+      panelGen.classList.remove('hidden');
+      panelGen.classList.add('grid');
+      panelCrack.classList.add('hidden');
+      panelCrack.classList.remove('flex');
+    });
+
+    tabCrack.addEventListener('click', () => {
+      tabCrack.className = 'border-b-2 border-indigo-600 px-4 py-2 text-sm font-medium text-indigo-600 dark:border-indigo-400 dark:text-indigo-400';
+      tabGen.className = 'border-b-2 border-transparent px-4 py-2 text-sm font-medium text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200';
+      panelGen.classList.add('hidden');
+      panelGen.classList.remove('grid');
+      panelCrack.classList.remove('hidden');
+      panelCrack.classList.add('flex');
+    });
+
+    const inputArea = document.getElementById('hash-input') as HTMLTextAreaElement;
+    const clearBtn = document.getElementById('clear-btn') as HTMLButtonElement;
+
+    const hashMd5 = document.getElementById('hash-md5') as HTMLDivElement;
+    const hashSha1 = document.getElementById('hash-sha1') as HTMLDivElement;
+    const hashSha256 = document.getElementById('hash-sha256') as HTMLDivElement;
+    const hashSha512 = document.getElementById('hash-sha512') as HTMLDivElement;
+
+    function updateHashes() {
+      const text = inputArea.value;
+      if (!text) {
+        hashMd5.textContent = '-';
+        hashSha1.textContent = '-';
+        hashSha256.textContent = '-';
+        hashSha512.textContent = '-';
+        return;
+      }
+
+      hashMd5.textContent = CryptoJS.MD5(text).toString();
+      hashSha1.textContent = CryptoJS.SHA1(text).toString();
+      hashSha256.textContent = CryptoJS.SHA256(text).toString();
+      hashSha512.textContent = CryptoJS.SHA512(text).toString();
+    }
+
+    inputArea.addEventListener('input', updateHashes);
+    clearBtn.addEventListener('click', () => {
+      inputArea.value = '';
+      updateHashes();
+    });
+
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', async (e) => {
+        const targetId = (e.target as HTMLElement).dataset.target;
+        if (!targetId) return;
+        const textToCopy = document.getElementById(targetId)?.textContent || '';
+        if (textToCopy === '-') return;
+
+        await navigator.clipboard.writeText(textToCopy);
+        const el = e.target as HTMLElement;
+        const originalText = el.textContent;
+        el.textContent = 'Copied!';
+        el.classList.add('text-green-600');
+        setTimeout(() => {
+          el.textContent = originalText;
+          el.classList.remove('text-green-600');
+        }, 1500);
+      });
+    });
+
+    const crackInput = document.getElementById('crack-input') as HTMLInputElement;
+    const crackResult = document.getElementById('crack-result') as HTMLDivElement;
+
+    crackInput.addEventListener('input', () => {
+      const hashValue = crackInput.value.trim().toLowerCase();
+      
+      if (!hashValue) {
+        crackResult.textContent = 'Waiting for input...';
+        crackResult.className = 'font-mono text-2xl font-bold text-indigo-600 dark:text-indigo-400';
+        return;
+      }
+
+      if (weakHashDB[hashValue]) {
+        crackResult.textContent = weakHashDB[hashValue];
+        crackResult.className = 'font-mono text-2xl font-bold text-green-600 dark:text-green-400';
+      } else {
+        crackResult.textContent = 'Not found in dictionary (Strong password)';
+        crackResult.className = 'font-mono text-lg font-bold text-red-500 dark:text-red-400';
+      }
+    });
+  </script>
+</BaseLayout>

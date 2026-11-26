@@ -1,4 +1,6 @@
 ---
+import { Image, FileText, Code2, Calculator, FileImage, FileDown, RefreshCw, Maximize, Scissors, Merge, Split, Braces, Binary, Fingerprint, Clock, Link, Key, QrCode, Palette, Pipette, Droplets, Eraser, Grid, Layers, FileDigit, Percent, Zap } from 'lucide-astro';
+// ... 原本的其他 import
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -11,45 +13,53 @@ const categories = [
   {
     name: 'Image Tools',
     tools: [
-      { href: '/crop-image', title: 'Crop Image', desc: 'Crop, rotate, and flip images precisely.', icon: '✂️' },
-      { href: '/compress-image', title: 'Compress Image', desc: 'Shrink image file size without losing quality.', icon: '🗜️' },
-      { href: '/convert-image', title: 'Convert Image', desc: 'Convert between JPG, PNG, WebP and AVIF.', icon: '🔄' },
-      { href: '/resize-image', title: 'Resize Image', desc: 'Change image dimensions in your browser.', icon: '📐' },
-      { href: '/watermark', title: 'Image Watermark', desc: 'Add custom text watermarks to photos.', icon: '💧' },
-      { href: '/remove-watermark', title: 'AI Watermark Remover', desc: 'Remove watermarks with AI inpainting.', icon: '✨' },
-      { href: '/image-to-pdf', title: 'Image to PDF', desc: 'Convert JPG and PNG to PDF document.', icon: '📄' },
-      { href: '/image-stitcher', title: 'Image Stitcher', desc: 'Combine multiple images vertically into one long image.', icon: '🪡' },
-      { href: '/image-filter', title: 'Image Filter', desc: 'Apply filters and adjust photo settings.', icon: '🎨' },
-      { href: '/image-color-picker', title: 'Image Color Picker', desc: 'Extract HEX/RGB colors from any image.', icon: '🎯' },
+      { href: '/compress-image', title: 'Compress Image', desc: 'Shrink image file size without losing quality.', icon: 'Image' },
+      { href: '/convert-image', title: 'Convert Image', desc: 'Convert between JPG, PNG, and WebP.', icon: 'RefreshCw' },
+      { href: '/resize-image', title: 'Resize Image', desc: 'Change image dimensions in your browser.', icon: 'Maximize' },
+      { href: '/crop-image', title: 'Crop Image', desc: 'Crop, rotate, and flip images precisely.', icon: 'Scissors' },
+      { href: '/image-watermark', title: 'Image Watermark', desc: 'Add custom text watermarks to photos.', icon: 'Droplets' },
+      { href: '/remove-watermark', title: 'AI Watermark Remover', desc: 'Remove watermarks with smart algorithm.', icon: 'Eraser' },
+      { href: '/image-filter', title: 'Image Filter', desc: 'Apply filters and adjust photo settings.', icon: 'Palette' },
+      { href: '/image-color-picker', title: 'Color Picker', desc: 'Extract HEX/RGB colors from any image.', icon: 'Pipette' },
+      { href: '/image-stitcher', title: 'Image Stitcher', desc: 'Combine multiple images vertically.', icon: 'Layers' },
+      { href: '/image-grid-splitter', title: 'Grid Splitter', desc: 'Split images into 3x3 grids.', icon: 'Grid' },
+      { href: '/image-to-pdf', title: 'Image to PDF', desc: 'Convert JPG and PNG to PDF document.', icon: 'FileImage' },
     ],
   },
   {
     name: 'PDF Tools',
     tools: [
-      { href: '/merge-pdf', title: 'Merge PDF', desc: 'Combine multiple PDFs into one file.', icon: '📎' },
-      { href: '/split-pdf', title: 'Split PDF', desc: 'Split a PDF into separate pages.', icon: '✂️' },
+      { href: '/merge-pdf', title: 'Merge PDF', desc: 'Combine multiple PDFs into one file.', icon: 'Merge' },
+      { href: '/split-pdf', title: 'Split PDF', desc: 'Split a PDF into separate pages.', icon: 'Split' },
     ],
   },
   {
     name: 'Developer Tools',
     tools: [
-      { href: '/json-formatter', title: 'JSON Formatter', desc: 'Format and validate JSON instantly.', icon: '{ }' },
-      { href: '/base64', title: 'Base64 Converter', desc: 'Convert text to and from Base64.', icon: '🔐' },
-      { href: '/uuid-generator', title: 'UUID Generator', desc: 'Generate random UUID v4 values.', icon: '🆔' },
-      { href: '/timestamp', title: 'Timestamp Converter', desc: 'Convert Unix timestamps to dates.', icon: '🕒' },
-      { href: '/url-encode', title: 'URL Encode / Decode', desc: 'Encode or decode URL components.', icon: '🔗' },
-      { href: '/password-generator', title: 'Password Generator', desc: 'Create strong and secure random passwords.', icon: '🔑' },
-      { href: '/word-counter', title: 'Word Counter', desc: 'Count words, characters, and reading time.', icon: '📝' },
-      { href: '/color-converter', title: 'Color Converter', desc: 'Convert HEX, RGB, HSL and generate palettes.', icon: '🎨' },
-      { href: '/qr-generator', title: 'QR Code Generator', desc: 'Create custom QR codes with high-res download.', icon: '🔳' },
-      { href: '/text-diff', title: 'Text Diff', desc: 'Compare two texts and highlight differences.', icon: '⚖️' },
-      { href: '/markdown-editor', title: 'Markdown Editor', desc: 'Write Markdown with live preview and export.', icon: '📄' },
+      { href: '/json-formatter', title: 'JSON Formatter', desc: 'Format and validate JSON instantly.', icon: 'Braces' },
+      { href: '/base64', title: 'Base64 Converter', desc: 'Convert text to and from Base64.', icon: 'Binary' },
+      { href: '/uuid-generator', title: 'UUID Generator', desc: 'Generate random UUID v4 values.', icon: 'Fingerprint' },
+      { href: '/timestamp', title: 'Timestamp Converter', desc: 'Convert Unix timestamps to dates.', icon: 'Clock' },
+      { href: '/url-encode', title: 'URL Encoder', desc: 'Encode or decode URL components.', icon: 'Link' },
+      { href: '/password-generator', title: 'Password Generator', desc: 'Create strong and secure random passwords.', icon: 'Key' },
+      { href: '/qr-generator', title: 'QR Code Generator', desc: 'Create custom QR codes with high-res download.', icon: 'QrCode' },
+      { href: '/word-counter', title: 'Word Counter', desc: 'Count words, characters, and reading time.', icon: 'FileText' },
+      { href: '/markdown-editor', title: 'Markdown Editor', desc: 'Write Markdown with live preview.', icon: 'FileDown' },
+      { href: '/text-diff', title: 'Text Diff', desc: 'Compare two texts and highlight differences.', icon: 'Code2' },
+      { href: '/color-converter', title: 'Color Converter', desc: 'Convert HEX, RGB, HSL and generate palettes.', icon: 'SwatchBook' },
+      { href: '/cron-generator', title: 'Cron Generator', desc: 'Visually generate cron expressions.', icon: 'Timer' },
+      { href: '/regex-tester', title: 'Regex Tester', desc: 'Test regular expressions with real-time highlighting.', icon: 'Search' },
+      { href: '/hash-generator', title: 'Hash Generator', desc: 'Generate MD5, SHA256 hashes instantly.', icon: 'Fingerprint' },
+      { href: '/aes-encryptor', title: 'AES Encryptor', desc: 'Military-grade text encryption.', icon: 'Lock' },
+      { href: '/password-strength', title: 'Password Strength', desc: 'Estimate crack time and analyze security.', icon: 'ShieldCheck' },
     ],
   },
-    {
+  {
     name: 'Calculators',
     tools: [
-      { href: '/percentage-calculator', title: 'Percentage Calculator', desc: 'Solve percentage problems instantly.', icon: '🧮' },
+      { href: '/percentage-calculator', title: 'Percentage Calculator', desc: 'Solve percentage problems instantly.', icon: 'Percent' },
+      { href: '/date-calculator', title: 'Date Calculator', desc: 'Calculate date durations and add/subtract days.', icon: 'Calendar' },
+      { href: '/unit-converter', title: 'Unit Converter', desc: 'Convert length, weight, temperature instantly.', icon: 'Scale' },
     ],
   },
 ];

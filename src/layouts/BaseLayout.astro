@@ -30,6 +30,11 @@ const zhPath = isZh ? path : (path === '/' ? '/zh/' : `/zh${path}`);
     <link rel="alternate" hreflang="zh" href={`${site}${zhPath}`} />
     <link rel="alternate" hreflang="x-default" href={`${site}${enPath}`} />
 
+    <!-- 无衬线字体 Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <!-- 微软统计 -->
     <script type="text/javascript">
     (function(c,l,a,r,i,t,y){

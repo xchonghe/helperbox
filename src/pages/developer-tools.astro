@@ -9,21 +9,25 @@ import ToolCard from '../components/ToolCard.astro';
   <main class="mx-auto max-w-6xl px-4 py-16">
     <div class="mb-10 text-center">
       <h1 class="text-3xl font-bold text-gray-900 dark:text-white">Developer Tools</h1>
-      <p class="mt-4 text-gray-600 dark:text-gray-400">A powerful HelperBox to boost your development efficiency.</p>
+      <p class="mt-4 text-gray-600 dark:text-gray-400">A powerful toolbox to boost your development efficiency.</p>
     </div>
-    
     <div class="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
-      <ToolCard href="/json-formatter" title="JSON Formatter" desc="Format and validate JSON instantly." icon="{ }" />
-      <ToolCard href="/base64" title="Base64 Converter" desc="Convert text to and from Base64." icon="🔐" />
-      <ToolCard href="/uuid-generator" title="UUID Generator" desc="Generate random UUID v4 values." icon="🆔" />
-      <ToolCard href="/timestamp" title="Timestamp Converter" desc="Convert Unix timestamps to dates." icon="🕒" />
-      <ToolCard href="/url-encode" title="URL Encoder" desc="Encode or decode URL components." icon="🔗" />
-      <ToolCard href="/password-generator" title="Password Generator" desc="Create strong and secure random passwords." icon="🔑" />
-      <ToolCard href="/word-counter" title="Word Counter" desc="Count words, characters, and reading time." icon="📝" />
-      <ToolCard href="/color-converter" title="Color Converter" desc="Convert HEX, RGB, HSL and generate palettes." icon="🎨" />
-      <ToolCard href="/qr-generator" title="QR Code Generator" desc="Create custom QR codes with high-res download." icon="🔳" />
-      <ToolCard href="/text-diff" title="Text Diff" desc="Compare two texts and highlight differences." icon="⚖️" />
-      <ToolCard href="/markdown-editor" title="Markdown Editor" desc="Write Markdown with live preview and export." icon="📄" />
+      <ToolCard href="/json-formatter" title="JSON Formatter" desc="Format and validate JSON instantly." icon="Braces" />
+      <ToolCard href="/base64" title="Base64 Converter" desc="Convert text to and from Base64." icon="Binary" />
+      <ToolCard href="/uuid-generator" title="UUID Generator" desc="Generate random UUID v4 values." icon="Fingerprint" />
+      <ToolCard href="/timestamp" title="Timestamp Converter" desc="Convert Unix timestamps to dates." icon="Clock" />
+      <ToolCard href="/url-encode" title="URL Encoder" desc="Encode or decode URL components." icon="Link" />
+      <ToolCard href="/password-generator" title="Password Generator" desc="Create strong and secure random passwords." icon="Key" />
+      <ToolCard href="/qr-generator" title="QR Code Generator" desc="Create custom QR codes with high-res download." icon="QrCode" />
+      <ToolCard href="/word-counter" title="Word Counter" desc="Count words, characters, and reading time." icon="FileText" />
+      <ToolCard href="/markdown-editor" title="Markdown Editor" desc="Write Markdown with live preview." icon="FileDown" />
+      <ToolCard href="/text-diff" title="Text Diff" desc="Compare two texts and highlight differences." icon="Code2" />
+      <ToolCard href="/color-converter" title="Color Converter" desc="Convert HEX, RGB, HSL and generate palettes." icon="SwatchBook" />
+      <ToolCard href="/cron-generator" title="Cron Generator" desc="Visually generate cron expressions." icon="Timer" />
+      <ToolCard href="/regex-tester" title="Regex Tester" desc="Test regular expressions with real-time highlighting." icon="Search" />
+      <ToolCard href="/hash-generator" title="Hash Generator" desc="Generate MD5, SHA256 hashes instantly." icon="Fingerprint" />
+      <ToolCard href="/aes-encryptor" title="AES Encryptor" desc="Military-grade text encryption." icon="Lock" />
+      <ToolCard href="/password-strength" title="Password Strength" desc="Estimate crack time and analyze security." icon="ShieldCheck" />
     </div>
   </main>
   <Footer lang="en" />

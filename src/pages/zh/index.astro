@@ -1,4 +1,6 @@
 ---
+import { Image, FileText, Code2, Calculator, FileImage, FileDown, RefreshCw, Maximize, Scissors, Merge, Split, Braces, Binary, Fingerprint, Clock, Link, Key, QrCode, Palette, Pipette, Droplets, Eraser, Grid, Layers, FileDigit, Percent, Zap } from 'lucide-astro';
+// ... 原本的其他 import
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
@@ -11,45 +13,53 @@ const categories = [
   {
     name: '图片工具',
     tools: [
-      { href: '/zh/crop-image', title: '图片裁剪', desc: '精准裁剪、旋转与翻转图片。', icon: '✂️' },
-      { href: '/zh/compress-image', title: '图片压缩', desc: '在浏览器内压缩图片体积，不损失画质。', icon: '🗜️' },
-      { href: '/zh/convert-image', title: '格式转换', desc: '在 JPG, PNG, WebP 和 AVIF 之间互相转换。', icon: '🔄' },
-      { href: '/zh/resize-image', title: '调整尺寸', desc: '在浏览器中修改图片的尺寸。', icon: '📐' },
-      { href: '/zh/watermark', title: '图片加水印', desc: '在浏览器内为图片添加自定义文字水印。', icon: '💧' },
-      { href: '/zh/remove-watermark', title: 'AI 去水印', desc: '智能擦除图片水印和杂物。', icon: '✨' },
-      { href: '/zh/image-to-pdf', title: '图片转 PDF', desc: '将多张图片合并为专业 PDF。', icon: '📄' },
-      { href: '/zh/image-stitcher', title: '长图拼接', desc: '将多张图片垂直合并为一张长图。', icon: '🪡' },
-      { href: '/zh/image-filter', title: '图片滤镜', desc: '实时调节照片参数与应用滤镜。', icon: '🎨' },
-      { href: '/zh/image-color-picker', title: '图片取色器', desc: '从图片提取 HEX/RGB 与主色调。', icon: '🎯' },
+      { href: '/zh/compress-image', title: '图片压缩', desc: '在浏览器内压缩图片体积，不损失画质。', icon: 'Image' },
+      { href: '/zh/convert-image', title: '格式转换', desc: '在 JPG, PNG, WebP 之间互相转换。', icon: 'RefreshCw' },
+      { href: '/zh/resize-image', title: '调整尺寸', desc: '在浏览器中修改图片的尺寸。', icon: 'Maximize' },
+      { href: '/zh/crop-image', title: '图片裁剪', desc: '精准裁剪、旋转与翻转图片。', icon: 'Scissors' },
+      { href: '/zh/image-watermark', title: '图片加水印', desc: '在浏览器内为图片添加文字水印。', icon: 'Droplets' },
+      { href: '/zh/remove-watermark', title: 'AI 去水印', desc: '智能擦除图片水印和杂物。', icon: 'Eraser' },
+      { href: '/zh/image-filter', title: '图片滤镜', desc: '实时调节照片参数与应用滤镜。', icon: 'Palette' },
+      { href: '/zh/image-color-picker', title: '图片取色器', desc: '从图片提取 HEX/RGB 与主色调。', icon: 'Pipette' },
+      { href: '/zh/image-stitcher', title: '长图拼接', desc: '将多张图片垂直合并为一张长图。', icon: 'Layers' },
+      { href: '/zh/image-grid-splitter', title: '九宫格切图', desc: '将图片完美切割为九宫格发朋友圈。', icon: 'Grid' },
+      { href: '/zh/image-to-pdf', title: '图片转 PDF', desc: '将多张图片合并为专业 PDF。', icon: 'FileImage' },
     ],
   },
   {
     name: 'PDF 工具',
     tools: [
-      { href: '/zh/merge-pdf', title: '合并 PDF', desc: '把多个 PDF 合并成一个文件。', icon: '📎' },
-      { href: '/zh/split-pdf', title: '拆分 PDF', desc: '把 PDF 拆分成单页文件。', icon: '✂️' },
+      { href: '/zh/merge-pdf', title: '合并 PDF', desc: '把多个 PDF 合并成一个文件。', icon: 'Merge' },
+      { href: '/zh/split-pdf', title: '拆分 PDF', desc: '把 PDF 拆分成单页或提取特定页面。', icon: 'Split' },
     ],
   },
   {
     name: '开发者工具',
     tools: [
-      { href: '/zh/json-formatter', title: 'JSON 格式化', desc: '瞬间格式化并校验 JSON 数据。', icon: '{ }' },
-      { href: '/zh/base64', title: 'Base64 编解码', desc: '文本与 Base64 之间的互相转换。', icon: '🔐' },
-      { href: '/zh/uuid-generator', title: 'UUID 生成器', desc: '随机生成 UUID v4 值。', icon: '🆔' },
-      { href: '/zh/timestamp', title: '时间戳转换', desc: '把 Unix 时间戳转换为日期。', icon: '🕒' },
-      { href: '/zh/url-encode', title: 'URL 编解码', desc: '对 URL 组件进行编码或解码。', icon: '🔗' },
-      { href: '/zh/password-generator', title: '密码生成器', desc: '生成高强度且安全的随机密码。', icon: '🔑' },
-      { href: '/zh/word-counter', title: '字数统计', desc: '实时统计字数、词频和阅读时间。', icon: '📝' },
-      { href: '/zh/color-converter', title: '颜色转换', desc: 'HEX, RGB, HSL 互转与调色板生成。', icon: '🎨' },
-      { href: '/zh/qr-generator', title: '二维码生成器', desc: '生成支持自定义颜色的高清二维码。', icon: '🔳' },
-      { href: '/zh/text-diff', title: '文本对比', desc: '对比两段文本并高亮差异。', icon: '⚖️' },
-      { href: '/zh/markdown-editor', title: 'Markdown 编辑器', desc: '实时预览 Markdown 并导出网页。', icon: '📄' },
+      { href: '/zh/json-formatter', title: 'JSON 格式化', desc: '瞬间格式化并校验 JSON 数据。', icon: 'Braces' },
+      { href: '/zh/base64', title: 'Base64 编解码', desc: '文本与 Base64 之间的互相转换。', icon: 'Binary' },
+      { href: '/zh/uuid-generator', title: 'UUID 生成器', desc: '随机生成 UUID v4 值。', icon: 'Fingerprint' },
+      { href: '/zh/timestamp', title: '时间戳转换', desc: '把 Unix 时间戳转换为日期。', icon: 'Clock' },
+      { href: '/zh/url-encode', title: 'URL 编解码', desc: '对 URL 组件进行编码或解码。', icon: 'Link' },
+      { href: '/zh/password-generator', title: '密码生成器', desc: '生成高强度且安全的随机密码。', icon: 'Key' },
+      { href: '/zh/qr-generator', title: '二维码生成器', desc: '生成支持自定义颜色的高清二维码。', icon: 'QrCode' },
+      { href: '/zh/word-counter', title: '字数统计', desc: '实时统计字数、词频和阅读时间。', icon: 'FileText' },
+      { href: '/zh/markdown-editor', title: 'Markdown 编辑器', desc: '实时预览 Markdown 并导出网页。', icon: 'FileDown' },
+      { href: '/zh/text-diff', title: '文本对比', desc: '对比两段文本并高亮差异。', icon: 'Code2' },
+      { href: '/zh/color-converter', title: '颜色转换', desc: 'HEX, RGB, HSL 互转与调色板生成。', icon: 'SwatchBook' },
+      { href: '/zh/cron-generator', title: 'Cron 生成器', desc: '可视化生成定时任务表达式。', icon: 'Timer' },
+      { href: '/zh/regex-tester', title: '正则测试', desc: '实时测试正则表达式并高亮结果。', icon: 'Search' },
+      { href: '/zh/hash-generator', title: 'Hash 生成器', desc: '实时生成 MD5, SHA256 等哈希值。', icon: 'Fingerprint' },
+      { href: '/zh/aes-encryptor', title: 'AES 加密解密', desc: '军用级文本加密，保护绝对隐私。', icon: 'Lock' },
+      { href: '/zh/password-strength', title: '密码强度检测', desc: '预估密码破解时间与安全评估。', icon: 'ShieldCheck' },
     ],
   },
-    {
+  {
     name: '计算器',
     tools: [
-      { href: '/zh/percentage-calculator', title: '百分比计算器', desc: '瞬间解决各种百分比计算问题。', icon: '🧮' },
+      { href: '/zh/percentage-calculator', title: '百分比计算器', desc: '瞬间解决各种百分比计算问题。', icon: 'Percent' },
+      { href: '/zh/date-calculator', title: '日期计算器', desc: '精准计算时间差与日期推算。', icon: 'Calendar' },
+      { href: '/zh/unit-converter', title: '单位换算器', desc: '长度、重量、温度等精准换算。', icon: 'Scale' },
     ],
   },
 ];

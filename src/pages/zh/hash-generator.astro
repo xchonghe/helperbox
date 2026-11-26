@@ -1,0 +1,252 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import ToolCard from '../../components/ToolCard.astro';
+---
+<BaseLayout
+  title="Hash 哈希生成器与反查 — 在线 MD5, SHA256"
+  description="免费在线 Hash 哈希生成与弱口令反查工具。实时生成 MD5, SHA-1, SHA-256, SHA-512 哈希值，支持常见密码哈希反查。"
+  lang="zh"
+>
+  <Header lang="zh" />
+
+  <main class="mx-auto max-w-5xl px-4 py-12 md:py-20">
+    
+    <nav class="mb-8 text-sm text-gray-500 dark:text-gray-400">
+      <a href="/zh/" class="hover:text-indigo-600">首页</a>
+      <span class="mx-2">/</span>
+      <a href="/zh/developer-tools" class="hover:text-indigo-600">开发者工具</a>
+      <span class="mx-2">/</span>
+      <span class="text-gray-900 dark:text-gray-100">Hash 工具</span>
+    </nav>
+
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold tracking-tight text-gray-900 dark:text-white">Hash 哈希工具</h1>
+      <p class="mt-2 text-gray-600 dark:text-gray-400">
+        生成标准哈希值，或通过字典反查常见的弱口令哈希。
+      </p>
+    </div>
+
+    <!-- Tab 切换 -->
+    <div class="mb-6 flex gap-2 border-b border-gray-200 dark:border-gray-800">
+      <button id="tab-gen" class="border-b-2 border-indigo-600 px-4 py-2 text-sm font-medium text-indigo-600 dark:border-indigo-400 dark:text-indigo-400">生成 Hash</button>
+      <button id="tab-crack" class="border-b-2 border-transparent px-4 py-2 text-sm font-medium text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200">反查 Hash (解密)</button>
+    </div>
+
+    <!-- 生成区 -->
+    <div id="panel-gen" class="grid gap-6 lg:grid-cols-2">
+      <div class="flex flex-col rounded-xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900">
+        <div class="flex items-center justify-between border-b border-gray-200 bg-gray-50 px-4 py-3 dark:border-gray-800 dark:bg-gray-900/50">
+          <span class="text-sm font-medium text-gray-700 dark:text-gray-300">输入文本</span>
+          <button id="clear-btn" class="text-xs text-red-500 hover:underline">清空</button>
+        </div>
+        <textarea id="hash-input" class="h-[400px] w-full resize-none bg-transparent p-4 font-mono text-sm leading-relaxed outline-none placeholder:text-gray-400 dark:text-gray-100" placeholder="在此输入需要加密的文本..."></textarea>
+      </div>
+
+      <div class="flex flex-col gap-4">
+        <div class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+          <div class="mb-2 flex items-center justify-between">
+            <span class="text-sm font-bold text-gray-700 dark:text-gray-300">MD5</span>
+            <button class="copy-btn text-xs text-indigo-600 hover:underline" data-target="hash-md5">复制</button>
+          </div>
+          <div id="hash-md5" class="break-all rounded-md bg-gray-50 p-2 font-mono text-sm text-gray-800 dark:bg-gray-800 dark:text-gray-200">-</div>
+        </div>
+        <div class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+          <div class="mb-2 flex items-center justify-between">
+            <span class="text-sm font-bold text-gray-700 dark:text-gray-300">SHA-1</span>
+            <button class="copy-btn text-xs text-indigo-600 hover:underline" data-target="hash-sha1">复制</button>
+          </div>
+          <div id="hash-sha1" class="break-all rounded-md bg-gray-50 p-2 font-mono text-sm text-gray-800 dark:bg-gray-800 dark:text-gray-200">-</div>
+        </div>
+        <div class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+          <div class="mb-2 flex items-center justify-between">
+            <span class="text-sm font-bold text-gray-700 dark:text-gray-300">SHA-256</span>
+            <button class="copy-btn text-xs text-indigo-600 hover:underline" data-target="hash-sha256">复制</button>
+          </div>
+          <div id="hash-sha256" class="break-all rounded-md bg-gray-50 p-2 font-mono text-sm text-gray-800 dark:bg-gray-800 dark:text-gray-200">-</div>
+        </div>
+        <div class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+          <div class="mb-2 flex items-center justify-between">
+            <span class="text-sm font-bold text-gray-700 dark:text-gray-300">SHA-512</span>
+            <button class="copy-btn text-xs text-indigo-600 hover:underline" data-target="hash-sha512">复制</button>
+          </div>
+          <div id="hash-sha512" class="break-all rounded-md bg-gray-50 p-2 font-mono text-sm text-gray-800 dark:bg-gray-800 dark:text-gray-200">-</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 反查区 (默认隐藏) -->
+    <div id="panel-crack" class="hidden flex-col gap-4">
+      <div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+        <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">输入要反查的 MD5 哈希值 (32位)</label>
+        <input type="text" id="crack-input" placeholder="例如: e10adc3949ba59abbe56e057f20f883e" class="w-full rounded-lg border border-gray-300 bg-transparent px-4 py-3 font-mono text-sm outline-none focus:border-indigo-500 dark:border-gray-700 dark:text-white" />
+        
+        <div class="mt-6 rounded-lg bg-indigo-50 p-4 text-center dark:bg-indigo-900/20">
+          <p class="text-sm text-gray-600 dark:text-gray-400 mb-2">反查结果</p>
+          <div id="crack-result" class="font-mono text-2xl font-bold text-indigo-600 dark:text-indigo-400">等待输入...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 工具使用说明 -->
+    <div class="mt-16 rounded-2xl border border-gray-200 bg-gray-50 p-6 dark:border-gray-800 dark:bg-gray-900/50">
+      <h2 class="mb-4 text-xl font-bold text-gray-900 dark:text-white">📖 工具使用说明书</h2>
+      <div class="space-y-4 text-sm text-gray-600 dark:text-gray-400">
+        <p><strong>1. 什么是哈希（Hash）？</strong> 哈希算法是单向不可逆的。你可以把任意文字变成固定长度的乱码，但绝对无法从乱码反推回原文。</p>
+        <p><strong>2. 反查功能是怎么实现的？</strong> 本工具内置了一个小型的“弱口令字典”。当你输入 <code>e10adc...883e</code> 时，工具在字典里发现它对应 <code>123456</code>，就会显示出来。如果是复杂的强密码，字典里没有，就会提示“反查失败”。</p>
+      </div>
+    </div>
+
+    <!-- 相关工具 -->
+    <div class="mt-16">
+      <h2 class="mb-5 text-xl font-bold text-gray-900 dark:text-gray-100">相关工具</h2>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <ToolCard href="/zh/password-generator" title="密码生成器" desc="生成高强度且安全的随机密码。" icon="Key" />
+        <ToolCard href="/zh/base64" title="Base64 编解码" desc="文本与 Base64 之间的互相转换。" icon="Binary" />
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="mt-16 space-y-4">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-gray-100">常见问题</h2>
+      <details class="group rounded-xl border border-gray-200 bg-white p-4 open:bg-gray-50 dark:border-gray-800 dark:bg-gray-900 dark:open:bg-gray-900/50">
+        <summary class="cursor-pointer list-none flex justify-between items-center font-medium text-gray-900 dark:text-gray-100">
+          <span>哈希值可以被解密吗？</span>
+          <span class="text-gray-400 group-open:rotate-180 transition-transform">▼</span>
+        </summary>
+        <p class="mt-3 text-sm text-gray-600 dark:text-gray-400">不能。哈希算法是单向不可逆的。网上所谓的“MD5解密”网站，其实是用庞大的字典库（记录了常见密码的哈希值）进行逆向比对，而不是真正的解密。只有输入弱口令，反查才会成功。</p>
+      </details>
+      <details class="group rounded-xl border border-gray-200 bg-white p-4 open:bg-gray-50 dark:border-gray-800 dark:bg-gray-900 dark:open:bg-gray-900/50">
+        <summary class="cursor-pointer list-none flex justify-between items-center font-medium text-gray-900 dark:text-gray-100">
+          <span>为什么输入同样的文本，得出的哈希值总是一样？</span>
+          <span class="text-gray-400 group-open:rotate-180 transition-transform">▼</span>
+        </summary>
+        <p class="mt-3 text-sm text-gray-600 dark:text-gray-400">哈希算法是确定性的。同样的输入永远产生同样的输出。这也是为什么可以用它来验证文件或密码是否一致。</p>
+      </details>
+    </div>
+
+  </main>
+
+  <Footer lang="zh" />
+
+  <script>
+    import CryptoJS from 'crypto-js';
+
+    // === 字典库 (常见弱口令 MD5 映射) ===
+    const weakHashDB: Record<string, string> = {
+      "e10adc3949ba59abbe56e057f20f883e": "123456",
+      "21232f297a57a5a743894a0e4a801fc3": "admin",
+      "25d55ad283aa400af464c76d713c07ad": "12345678",
+      "e99a18c428cb38d5f260853678922e03": "abc123",
+      "5f4dcc3b5aa765d61d8327deb882cf99": "password",
+      "d0763edaa9d9bd2a9516280e9044d885": "1234567890",
+      "e807f1fcf82d132f9bb018ca6738a19f": "123456789",
+      "827ccb0eea8a706c4c34a16891f84e7b": "12345",
+      "202cb962ac59075b964b07152d234b70": "123",
+      "c33367701511b4f6020ec61ded352059": "654321",
+      "f379eaf3c831b04de153469d1bec345e": "666666",
+      "d41d8cd98f00b204e9800998ecf8427e": "(空字符串)",
+      "fe31b47259c68827e8c07296de2f13f1": "qwerty",
+      "5d41402abc4b2a76b9719d911017c592": "hello",
+      "7c6a180b36896a0a8c02787eeafb0e4c": "test"
+    };
+
+    // === 标签页切换 ===
+    const tabGen = document.getElementById('tab-gen') as HTMLButtonElement;
+    const tabCrack = document.getElementById('tab-crack') as HTMLButtonElement;
+    const panelGen = document.getElementById('panel-gen') as HTMLDivElement;
+    const panelCrack = document.getElementById('panel-crack') as HTMLDivElement;
+
+    tabGen.addEventListener('click', () => {
+      tabGen.className = 'border-b-2 border-indigo-600 px-4 py-2 text-sm font-medium text-indigo-600 dark:border-indigo-400 dark:text-indigo-400';
+      tabCrack.className = 'border-b-2 border-transparent px-4 py-2 text-sm font-medium text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200';
+      panelGen.classList.remove('hidden');
+      panelGen.classList.add('grid');
+      panelCrack.classList.add('hidden');
+      panelCrack.classList.remove('flex');
+    });
+
+    tabCrack.addEventListener('click', () => {
+      tabCrack.className = 'border-b-2 border-indigo-600 px-4 py-2 text-sm font-medium text-indigo-600 dark:border-indigo-400 dark:text-indigo-400';
+      tabGen.className = 'border-b-2 border-transparent px-4 py-2 text-sm font-medium text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200';
+      panelGen.classList.add('hidden');
+      panelGen.classList.remove('grid');
+      panelCrack.classList.remove('hidden');
+      panelCrack.classList.add('flex');
+    });
+
+    // === 生成逻辑 ===
+    const inputArea = document.getElementById('hash-input') as HTMLTextAreaElement;
+    const clearBtn = document.getElementById('clear-btn') as HTMLButtonElement;
+
+    const hashMd5 = document.getElementById('hash-md5') as HTMLDivElement;
+    const hashSha1 = document.getElementById('hash-sha1') as HTMLDivElement;
+    const hashSha256 = document.getElementById('hash-sha256') as HTMLDivElement;
+    const hashSha512 = document.getElementById('hash-sha512') as HTMLDivElement;
+
+    function updateHashes() {
+      const text = inputArea.value;
+      if (!text) {
+        hashMd5.textContent = '-';
+        hashSha1.textContent = '-';
+        hashSha256.textContent = '-';
+        hashSha512.textContent = '-';
+        return;
+      }
+
+      hashMd5.textContent = CryptoJS.MD5(text).toString();
+      hashSha1.textContent = CryptoJS.SHA1(text).toString();
+      hashSha256.textContent = CryptoJS.SHA256(text).toString();
+      hashSha512.textContent = CryptoJS.SHA512(text).toString();
+    }
+
+    inputArea.addEventListener('input', updateHashes);
+    clearBtn.addEventListener('click', () => {
+      inputArea.value = '';
+      updateHashes();
+    });
+
+    // === 复制功能 ===
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', async (e) => {
+        const targetId = (e.target as HTMLElement).dataset.target;
+        if (!targetId) return;
+        const textToCopy = document.getElementById(targetId)?.textContent || '';
+        if (textToCopy === '-') return;
+
+        await navigator.clipboard.writeText(textToCopy);
+        const el = e.target as HTMLElement;
+        const originalText = el.textContent;
+        el.textContent = '已复制!';
+        el.classList.add('text-green-600');
+        setTimeout(() => {
+          el.textContent = originalText;
+          el.classList.remove('text-green-600');
+        }, 1500);
+      });
+    });
+
+    // === 反查逻辑 ===
+    const crackInput = document.getElementById('crack-input') as HTMLInputElement;
+    const crackResult = document.getElementById('crack-result') as HTMLDivElement;
+
+    crackInput.addEventListener('input', () => {
+      const hashValue = crackInput.value.trim().toLowerCase();
+      
+      if (!hashValue) {
+        crackResult.textContent = '等待输入...';
+        crackResult.className = 'font-mono text-2xl font-bold text-indigo-600 dark:text-indigo-400';
+        return;
+      }
+
+      if (weakHashDB[hashValue]) {
+        crackResult.textContent = weakHashDB[hashValue];
+        crackResult.className = 'font-mono text-2xl font-bold text-green-600 dark:text-green-400';
+      } else {
+        crackResult.textContent = '字典中未找到 (可能是强密码)';
+        crackResult.className = 'font-mono text-lg font-bold text-red-500 dark:text-red-400';
+      }
+    });
+  </script>
+</BaseLayout>

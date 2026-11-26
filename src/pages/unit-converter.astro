@@ -1,0 +1,256 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ToolCard from '../components/ToolCard.astro';
+---
+<BaseLayout
+  title="Unit Converter — Length, Weight, Temperature, Speed"
+  description="Free online unit converter. Convert length, weight, temperature, area, and speed instantly with real-time two-way calculation."
+  lang="en"
+>
+  <Header lang="en" />
+
+  <main class="mx-auto max-w-4xl px-4 py-12 md:py-20">
+    
+    <nav class="mb-8 text-sm text-gray-500 dark:text-gray-400">
+      <a href="/" class="hover:text-indigo-600">Home</a>
+      <span class="mx-2">/</span>
+      <a href="/calculators" class="hover:text-indigo-600">Calculators</a>
+      <span class="mx-2">/</span>
+      <span class="text-gray-900 dark:text-gray-100">Unit Converter</span>
+    </nav>
+
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold tracking-tight text-gray-900 dark:text-white">Unit Converter</h1>
+      <p class="mt-2 text-gray-600 dark:text-gray-400">
+        Convert length, weight, temperature, and more instantly.
+      </p>
+    </div>
+
+    <div class="mb-6 flex flex-wrap gap-2 border-b border-gray-200 pb-2 dark:border-gray-800">
+      <button data-cat="length" class="cat-btn rounded-lg bg-indigo-50 px-4 py-2 text-sm font-medium text-indigo-600 transition dark:bg-indigo-900/30 dark:text-indigo-400">Length</button>
+      <button data-cat="weight" class="cat-btn rounded-lg px-4 py-2 text-sm font-medium text-gray-500 hover:bg-gray-50 dark:text-gray-400 dark:hover:bg-gray-800">Weight</button>
+      <button data-cat="temp" class="cat-btn rounded-lg px-4 py-2 text-sm font-medium text-gray-500 hover:bg-gray-50 dark:text-gray-400 dark:hover:bg-gray-800">Temperature</button>
+      <button data-cat="area" class="cat-btn rounded-lg px-4 py-2 text-sm font-medium text-gray-500 hover:bg-gray-50 dark:text-gray-400 dark:hover:bg-gray-800">Area</button>
+      <button data-cat="speed" class="cat-btn rounded-lg px-4 py-2 text-sm font-medium text-gray-500 hover:bg-gray-50 dark:text-gray-400 dark:hover:bg-gray-800">Speed</button>
+    </div>
+
+    <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900 md:p-8">
+      
+      <div class="mb-6">
+        <div class="mb-2 flex items-center justify-between">
+          <label class="text-sm font-medium text-gray-700 dark:text-gray-300">From</label>
+        </div>
+        <div class="flex gap-2">
+          <input type="number" id="val-input-1" value="1" class="w-full rounded-xl border border-gray-300 bg-transparent px-4 py-4 text-xl font-bold outline-none focus:border-indigo-500 dark:border-gray-700 dark:text-white" />
+          <select id="unit-select-1" class="w-32 shrink-0 rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm font-medium outline-none focus:border-indigo-500 dark:border-gray-700 dark:bg-gray-800 dark:text-white"></select>
+        </div>
+      </div>
+
+      <div class="mb-6 flex justify-center">
+        <button id="swap-btn" class="flex h-10 w-10 items-center justify-center rounded-full bg-indigo-50 text-indigo-600 transition hover:bg-indigo-100 active:scale-90 dark:bg-indigo-900/30 dark:text-indigo-400 dark:hover:bg-indigo-900/50" title="Swap Units">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"></path></svg>
+        </button>
+      </div>
+
+      <div>
+        <div class="mb-2 flex items-center justify-between">
+          <label class="text-sm font-medium text-gray-700 dark:text-gray-300">To</label>
+        </div>
+        <div class="flex gap-2">
+          <input type="number" id="val-input-2" value="100" class="w-full rounded-xl border border-gray-300 bg-gray-50 px-4 py-4 text-xl font-bold outline-none focus:border-indigo-500 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100" />
+          <select id="unit-select-2" class="w-32 shrink-0 rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm font-medium outline-none focus:border-indigo-500 dark:border-gray-700 dark:bg-gray-800 dark:text-white"></select>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="mt-16 rounded-2xl border border-gray-200 bg-gray-50 p-6 dark:border-gray-800 dark:bg-gray-900/50">
+      <h2 class="mb-4 text-xl font-bold text-gray-900 dark:text-white">📖 How to use this tool</h2>
+      <div class="space-y-4 text-sm text-gray-600 dark:text-gray-400">
+        <p><strong>1. Two-way calculation:</strong> Type in the top input box and the bottom updates instantly. You can also type in the bottom box to reverse-calculate.</p>
+        <p><strong>2. Coverage:</strong> Includes all common units: meters/feet, kg/lbs, Celsius/Fahrenheit, etc.</p>
+        <p><strong>3. Swap button:</strong> Click the icon in the middle to instantly swap the "From" and "To" units.</p>
+      </div>
+    </div>
+
+    <div class="mt-16">
+      <h2 class="mb-5 text-xl font-bold text-gray-900 dark:text-gray-100">Related Tools</h2>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <ToolCard href="/percentage-calculator" title="Percentage Calculator" desc="Solve percentage problems instantly." icon="Percent" />
+        <ToolCard href="/date-calculator" title="Date Calculator" desc="Calculate date durations and add/subtract days." icon="Calendar" />
+      </div>
+    </div>
+
+    <div class="mt-16 space-y-4">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-gray-100">Frequently Asked Questions</h2>
+      <details class="group rounded-xl border border-gray-200 bg-white p-4 open:bg-gray-50 dark:border-gray-800 dark:bg-gray-900 dark:open:bg-gray-900/50">
+        <summary class="cursor-pointer list-none flex justify-between items-center font-medium text-gray-900 dark:text-gray-100">
+          <span>Is the conversion accurate?</span>
+          <span class="text-gray-400 group-open:rotate-180 transition-transform">▼</span>
+        </summary>
+        <p class="mt-3 text-sm text-gray-600 dark:text-gray-400">Yes. We use IEEE 754 double-precision floats for calculation, ensuring scientific-grade accuracy.</p>
+      </details>
+    </div>
+
+  </main>
+
+  <Footer lang="en" />
+
+  <script>
+    const unitsData: Record<string, any> = {
+      length: {
+        meters: { name: 'Meters (m)', rate: 1 },
+        kilometers: { name: 'Kilometers (km)', rate: 1000 },
+        centimeters: { name: 'Centimeters (cm)', rate: 0.01 },
+        millimeters: { name: 'Millimeters (mm)', rate: 0.001 },
+        inches: { name: 'Inches (in)', rate: 0.0254 },
+        feet: { name: 'Feet (ft)', rate: 0.3048 },
+        yards: { name: 'Yards (yd)', rate: 0.9144 },
+        miles: { name: 'Miles (mi)', rate: 1609.34 }
+      },
+      weight: {
+        kilograms: { name: 'Kilograms (kg)', rate: 1 },
+        grams: { name: 'Grams (g)', rate: 0.001 },
+        milligrams: { name: 'Milligrams (mg)', rate: 0.000001 },
+        pounds: { name: 'Pounds (lb)', rate: 0.453592 },
+        ounces: { name: 'Ounces (oz)', rate: 0.0283495 },
+        tons: { name: 'Tons (t)', rate: 1000 }
+      },
+      temp: {
+        celsius: { name: 'Celsius (°C)' },
+        fahrenheit: { name: 'Fahrenheit (°F)' },
+        kelvin: { name: 'Kelvin (K)' }
+      },
+      area: {
+        sqm: { name: 'Square Meters (m²)', rate: 1 },
+        sqkm: { name: 'Square Kilometers (km²)', rate: 1000000 },
+        sqft: { name: 'Square Feet (ft²)', rate: 0.092903 },
+        acres: { name: 'Acres (ac)', rate: 4046.86 },
+        hectares: { name: 'Hectares (ha)', rate: 10000 }
+      },
+      speed: {
+        kmh: { name: 'Kilometers/hour (km/h)', rate: 1 },
+        ms: { name: 'Meters/second (m/s)', rate: 3.6 },
+        mph: { name: 'Miles/hour (mph)', rate: 1.60934 },
+        knots: { name: 'Knots (kn)', rate: 1.852 }
+      }
+    };
+
+    let currentCategory = 'length';
+
+    const val1 = document.getElementById('val-input-1') as HTMLInputElement;
+    const val2 = document.getElementById('val-input-2') as HTMLInputElement;
+    const sel1 = document.getElementById('unit-select-1') as HTMLSelectElement;
+    const sel2 = document.getElementById('unit-select-2') as HTMLSelectElement;
+    const swapBtn = document.getElementById('swap-btn') as HTMLButtonElement;
+    const catBtns = document.querySelectorAll('.cat-btn');
+
+    function populateSelects() {
+      sel1.innerHTML = '';
+      sel2.innerHTML = '';
+      const catData = unitsData[currentCategory];
+      
+      Object.keys(catData).forEach(key => {
+        const option1 = document.createElement('option');
+        option1.value = key;
+        option1.textContent = catData[key].name;
+        sel1.appendChild(option1);
+
+        const option2 = document.createElement('option');
+        option2.value = key;
+        option2.textContent = catData[key].name;
+        sel2.appendChild(option2);
+      });
+
+      const keys = Object.keys(catData);
+      if (keys.length >= 2) {
+        sel1.value = keys[0];
+        sel2.value = keys[1];
+      }
+
+      val1.value = '1';
+      calculate('left');
+    }
+
+    function calculate(source: 'left' | 'right') {
+      const catData = unitsData[currentCategory];
+      const u1 = sel1.value;
+      const u2 = sel2.value;
+
+      let num1 = parseFloat(val1.value) || 0;
+      let num2 = parseFloat(val2.value) || 0;
+
+      if (currentCategory === 'temp') {
+        let c = 0;
+        if (source === 'left') {
+          if (u1 === 'celsius') c = num1;
+          if (u1 === 'fahrenheit') c = (num1 - 32) * 5/9;
+          if (u1 === 'kelvin') c = num1 - 273.15;
+
+          if (u2 === 'celsius') num2 = c;
+          if (u2 === 'fahrenheit') num2 = c * 9/5 + 32;
+          if (u2 === 'kelvin') num2 = c + 273.15;
+        } else {
+          if (u2 === 'celsius') c = num2;
+          if (u2 === 'fahrenheit') c = (num2 - 32) * 5/9;
+          if (u2 === 'kelvin') c = num2 - 273.15;
+
+          if (u1 === 'celsius') num1 = c;
+          if (u1 === 'fahrenheit') num1 = c * 9/5 + 32;
+          if (u1 === 'kelvin') num1 = c + 273.15;
+        }
+      } else {
+        const rate1 = catData[u1].rate;
+        const rate2 = catData[u2].rate;
+        
+        if (source === 'left') {
+          num2 = (num1 * rate1) / rate2;
+        } else {
+          num1 = (num2 * rate2) / rate1;
+        }
+      }
+
+      const format = (num: number) => {
+        return parseFloat(num.toFixed(6)).toString();
+      };
+
+      if (source === 'left') {
+        val2.value = format(num2);
+      } else {
+        val1.value = format(num1);
+      }
+    }
+
+    val1.addEventListener('input', () => calculate('left'));
+    val2.addEventListener('input', () => calculate('right'));
+    sel1.addEventListener('change', () => calculate('left'));
+    sel2.addEventListener('change', () => calculate('left'));
+
+    swapBtn.addEventListener('click', () => {
+      const tempUnit = sel1.value;
+      sel1.value = sel2.value;
+      sel2.value = tempUnit;
+      
+      const tempVal = val1.value;
+      val1.value = val2.value;
+      val2.value = tempVal;
+      
+      calculate('left');
+    });
+
+    catBtns.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        catBtns.forEach(b => b.className = 'cat-btn rounded-lg px-4 py-2 text-sm font-medium text-gray-500 hover:bg-gray-50 dark:text-gray-400 dark:hover:bg-gray-800');
+        const target = e.target as HTMLButtonElement;
+        target.className = 'cat-btn rounded-lg bg-indigo-50 px-4 py-2 text-sm font-medium text-indigo-600 transition dark:bg-indigo-900/30 dark:text-indigo-400';
+        
+        currentCategory = target.dataset.cat || 'length';
+        populateSelects();
+      });
+    });
+
+    populateSelects();
+  </script>
+</BaseLayout>

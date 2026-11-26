@@ -1,0 +1,224 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import ToolCard from '../../components/ToolCard.astro';
+---
+<BaseLayout
+  title="AES 加密解密 — 在线文本加密工具"
+  description="免费在线 AES 加密解密工具。使用 AES-256 军用级算法在浏览器本地加密您的文本。绝对安全隐私，绝不上传服务器。"
+  lang="zh"
+>
+  <Header lang="zh" />
+
+  <main class="mx-auto max-w-5xl px-4 py-12 md:py-20">
+    
+    <nav class="mb-8 text-sm text-gray-500 dark:text-gray-400">
+      <a href="/zh/" class="hover:text-indigo-600">首页</a>
+      <span class="mx-2">/</span>
+      <a href="/zh/developer-tools" class="hover:text-indigo-600">开发者工具</a>
+      <span class="mx-2">/</span>
+      <span class="text-gray-900 dark:text-gray-100">AES 加密解密</span>
+    </nav>
+
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold tracking-tight text-gray-900 dark:text-white">AES 文本加密与解密</h1>
+      <p class="mt-2 text-gray-600 dark:text-gray-400">
+        使用军用级 AES-256 算法保护您的隐私文本，完全在浏览器本地执行。
+      </p>
+    </div>
+
+    <!-- Tab 切换 -->
+    <div class="mb-6 flex gap-2 border-b border-gray-200 dark:border-gray-800">
+      <button id="tab-encrypt" class="border-b-2 border-indigo-600 px-4 py-2 text-sm font-medium text-indigo-600 dark:border-indigo-400 dark:text-indigo-400">加密文本</button>
+      <button id="tab-decrypt" class="border-b-2 border-transparent px-4 py-2 text-sm font-medium text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200">解密文本</button>
+    </div>
+
+    <!-- 加密区 -->
+    <div id="panel-encrypt" class="grid gap-6">
+      <div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+        <div class="mb-4">
+          <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">要加密的文本 (明文)</label>
+          <textarea id="encrypt-input" class="h-[150px] w-full resize-none rounded-lg border border-gray-300 bg-transparent px-4 py-3 font-mono text-sm outline-none focus:border-indigo-500 dark:border-gray-700 dark:text-white" placeholder="输入您的私密内容..."></textarea>
+        </div>
+        <div class="mb-4">
+          <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">设置加密密钥 (Password)</label>
+          <input type="text" id="encrypt-key" class="w-full rounded-lg border border-gray-300 bg-transparent px-4 py-3 font-mono text-sm outline-none focus:border-indigo-500 dark:border-gray-700 dark:text-white" placeholder="请记住这个密钥，解密时必须要用到它！" />
+        </div>
+        <button id="encrypt-btn" class="w-full rounded-lg bg-indigo-600 px-4 py-3 font-bold text-white transition hover:bg-indigo-700 active:scale-95">
+          立即加密
+        </button>
+      </div>
+
+      <div class="rounded-xl border border-gray-200 bg-gray-50 p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900/50">
+        <div class="mb-2 flex items-center justify-between">
+          <span class="text-sm font-bold text-gray-700 dark:text-gray-300">加密结果 (密文)</span>
+          <button class="copy-btn text-xs text-indigo-600 hover:underline" data-target="encrypt-result">复制</button>
+        </div>
+        <div id="encrypt-result" class="break-all rounded-lg bg-white p-4 font-mono text-sm text-gray-800 shadow-inner dark:bg-gray-800 dark:text-gray-200 min-h-[80px]">-</div>
+      </div>
+    </div>
+
+    <!-- 解密区 (默认隐藏) -->
+    <div id="panel-decrypt" class="hidden grid gap-6">
+      <div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+        <div class="mb-4">
+          <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">要解密的文本 (密文)</label>
+          <textarea id="decrypt-input" class="h-[150px] w-full resize-none rounded-lg border border-gray-300 bg-transparent px-4 py-3 font-mono text-sm outline-none focus:border-indigo-500 dark:border-gray-700 dark:text-white" placeholder="粘贴您的加密乱码..."></textarea>
+        </div>
+        <div class="mb-4">
+          <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">输入解密密钥</label>
+          <input type="text" id="decrypt-key" class="w-full rounded-lg border border-gray-300 bg-transparent px-4 py-3 font-mono text-sm outline-none focus:border-indigo-500 dark:border-gray-700 dark:text-white" placeholder="输入加密时设置的密钥..." />
+        </div>
+        <button id="decrypt-btn" class="w-full rounded-lg bg-indigo-600 px-4 py-3 font-bold text-white transition hover:bg-indigo-700 active:scale-95">
+          立即解密
+        </button>
+      </div>
+
+      <div class="rounded-xl border border-gray-200 bg-gray-50 p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900/50">
+        <div class="mb-2 flex items-center justify-between">
+          <span class="text-sm font-bold text-gray-700 dark:text-gray-300">解密结果 (明文)</span>
+          <button class="copy-btn text-xs text-indigo-600 hover:underline" data-target="decrypt-result">复制</button>
+        </div>
+        <div id="decrypt-result" class="break-all rounded-lg bg-white p-4 font-mono text-sm text-gray-800 shadow-inner dark:bg-gray-800 dark:text-gray-200 min-h-[80px]">-</div>
+      </div>
+    </div>
+
+    <!-- 工具使用说明 -->
+    <div class="mt-16 rounded-2xl border border-gray-200 bg-gray-50 p-6 dark:border-gray-800 dark:bg-gray-900/50">
+      <h2 class="mb-4 text-xl font-bold text-gray-900 dark:text-white">📖 工具使用说明书</h2>
+      <div class="space-y-4 text-sm text-gray-600 dark:text-gray-400">
+        <p><strong>1. 什么是 AES 加密？</strong> AES（高级加密标准）是目前全球公认最安全的对称加密算法。美国国家安全局（NSA）用它来加密绝密文件。它需要一把“密钥”，加密和解密用的都是同一把钥匙。</p>
+        <p><strong>2. 绝对的安全：</strong> 本工具的加密运算完全在您的浏览器本地利用 JavaScript 引擎完成。整个过程没有任何网络请求，您的密码和密文绝对不会上传到任何服务器，用完关闭网页即无痕。</p>
+        <p><strong>3. 使用场景：</strong> 给朋友发送银行卡号、密码、私密日记；或者您想在自己的电脑里保存一些不想被轻易看到的文本，都可以先用它加密，想看了再解密。</p>
+      </div>
+    </div>
+
+    <!-- 相关工具 -->
+    <div class="mt-16">
+      <h2 class="mb-5 text-xl font-bold text-gray-900 dark:text-gray-100">相关工具</h2>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <ToolCard href="/zh/hash-generator" title="Hash 生成器" desc="实时生成 MD5, SHA256 等哈希值。" icon="Fingerprint" />
+        <ToolCard href="/zh/base64" title="Base64 编解码" desc="文本与 Base64 之间的互相转换。" icon="Binary" />
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="mt-16 space-y-4">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-gray-100">常见问题</h2>
+      <details class="group rounded-xl border border-gray-200 bg-white p-4 open:bg-gray-50 dark:border-gray-800 dark:bg-gray-900 dark:open:bg-gray-900/50">
+        <summary class="cursor-pointer list-none flex justify-between items-center font-medium text-gray-900 dark:text-gray-100">
+          <span>如果我忘记了加密密钥怎么办？</span>
+          <span class="text-gray-400 group-open:rotate-180 transition-transform">▼</span>
+        </summary>
+        <p class="mt-3 text-sm text-gray-600 dark:text-gray-400">无法找回。AES-256 的暴力破解难度极高，没有任何“后门”或“找回密码”的功能。丢失密钥意味着这段密文永远无法还原。</p>
+      </details>
+      <details class="group rounded-xl border border-gray-200 bg-white p-4 open:bg-gray-50 dark:border-gray-800 dark:bg-gray-900 dark:open:bg-gray-900/50">
+        <summary class="cursor-pointer list-none flex justify-between items-center font-medium text-gray-900 dark:text-gray-100">
+          <span>解密失败报错是怎么回事？</span>
+          <span class="text-gray-400 group-open:rotate-180 transition-transform">▼</span>
+        </summary>
+        <p class="mt-3 text-sm text-gray-600 dark:text-gray-400">通常是因为输入的解密密钥与加密时的密钥不一致，或者你粘贴的密文不完整（漏了字符），导致算法无法正确解析。</p>
+      </details>
+    </div>
+
+  </main>
+
+  <Footer lang="zh" />
+
+  <script>
+    import CryptoJS from 'crypto-js';
+
+    // Tab 切换逻辑
+    const tabEncrypt = document.getElementById('tab-encrypt') as HTMLButtonElement;
+    const tabDecrypt = document.getElementById('tab-decrypt') as HTMLButtonElement;
+    const panelEncrypt = document.getElementById('panel-encrypt') as HTMLDivElement;
+    const panelDecrypt = document.getElementById('panel-decrypt') as HTMLDivElement;
+
+    tabEncrypt.addEventListener('click', () => {
+      tabEncrypt.className = 'border-b-2 border-indigo-600 px-4 py-2 text-sm font-medium text-indigo-600 dark:border-indigo-400 dark:text-indigo-400';
+      tabDecrypt.className = 'border-b-2 border-transparent px-4 py-2 text-sm font-medium text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200';
+      panelEncrypt.classList.remove('hidden');
+      panelDecrypt.classList.add('hidden');
+    });
+
+    tabDecrypt.addEventListener('click', () => {
+      tabDecrypt.className = 'border-b-2 border-indigo-600 px-4 py-2 text-sm font-medium text-indigo-600 dark:border-indigo-400 dark:text-indigo-400';
+      tabEncrypt.className = 'border-b-2 border-transparent px-4 py-2 text-sm font-medium text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200';
+      panelDecrypt.classList.remove('hidden');
+      panelEncrypt.classList.add('hidden');
+    });
+
+    // 加密逻辑
+    const encryptInput = document.getElementById('encrypt-input') as HTMLTextAreaElement;
+    const encryptKey = document.getElementById('encrypt-key') as HTMLInputElement;
+    const encryptBtn = document.getElementById('encrypt-btn') as HTMLButtonElement;
+    const encryptResult = document.getElementById('encrypt-result') as HTMLDivElement;
+
+    encryptBtn.addEventListener('click', () => {
+      const text = encryptInput.value;
+      const key = encryptKey.value;
+
+      if (!text || !key) {
+        alert('请输入文本和密钥！');
+        return;
+      }
+
+      const ciphertext = CryptoJS.AES.encrypt(text, key).toString();
+      encryptResult.textContent = ciphertext;
+    });
+
+    // 解密逻辑
+    const decryptInput = document.getElementById('decrypt-input') as HTMLTextAreaElement;
+    const decryptKey = document.getElementById('decrypt-key') as HTMLInputElement;
+    const decryptBtn = document.getElementById('decrypt-btn') as HTMLButtonElement;
+    const decryptResult = document.getElementById('decrypt-result') as HTMLDivElement;
+
+    decryptBtn.addEventListener('click', () => {
+      const ciphertext = decryptInput.value.trim();
+      const key = decryptKey.value;
+
+      if (!ciphertext || !key) {
+        alert('请输入密文和密钥！');
+        return;
+      }
+
+      try {
+        const bytes = CryptoJS.AES.decrypt(ciphertext, key);
+        const originalText = bytes.toString(CryptoJS.enc.Utf8);
+        
+        if (!originalText) {
+          decryptResult.textContent = '解密失败：密钥错误或密文损坏。';
+          decryptResult.classList.add('text-red-500');
+          return;
+        }
+
+        decryptResult.classList.remove('text-red-500');
+        decryptResult.textContent = originalText;
+      } catch (e) {
+        decryptResult.textContent = '解密失败：密钥错误或密文损坏。';
+        decryptResult.classList.add('text-red-500');
+      }
+    });
+
+    // 复制功能
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', async (e) => {
+        const targetId = (e.target as HTMLElement).dataset.target;
+        if (!targetId) return;
+        const textToCopy = document.getElementById(targetId)?.textContent || '';
+        if (textToCopy === '-') return;
+
+        await navigator.clipboard.writeText(textToCopy);
+        const el = e.target as HTMLElement;
+        const originalText = el.textContent;
+        el.textContent = '已复制!';
+        el.classList.add('text-green-600');
+        setTimeout(() => {
+          el.textContent = originalText;
+          el.classList.remove('text-green-600');
+        }, 1500);
+      });
+    });
+  </script>
+</BaseLayout>

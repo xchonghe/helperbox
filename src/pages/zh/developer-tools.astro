@@ -11,19 +11,23 @@ import ToolCard from '../../components/ToolCard.astro';
       <h1 class="text-3xl font-bold text-gray-900 dark:text-white">开发者工具</h1>
       <p class="mt-4 text-gray-600 dark:text-gray-400">提高开发效率的极客工具箱。</p>
     </div>
-    
     <div class="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
-      <ToolCard href="/zh/json-formatter" title="JSON 格式化" desc="瞬间格式化并校验 JSON 数据。" icon="{ }" />
-      <ToolCard href="/zh/base64" title="Base64 编解码" desc="文本与 Base64 之间的互相转换。" icon="🔐" />
-      <ToolCard href="/zh/uuid-generator" title="UUID 生成器" desc="随机生成 UUID v4 值。" icon="🆔" />
-      <ToolCard href="/zh/timestamp" title="时间戳转换" desc="把 Unix 时间戳转换为日期。" icon="🕒" />
-      <ToolCard href="/zh/url-encode" title="URL 编解码" desc="对 URL 组件进行编码或解码。" icon="🔗" />
-      <ToolCard href="/zh/password-generator" title="密码生成器" desc="生成高强度且安全的随机密码。" icon="🔑" />
-      <ToolCard href="/zh/word-counter" title="字数统计" desc="实时统计字数、词频和阅读时间。" icon="📝" />
-      <ToolCard href="/zh/color-converter" title="颜色转换" desc="HEX, RGB, HSL 互转与调色板生成。" icon="🎨" />
-      <ToolCard href="/zh/qr-generator" title="二维码生成器" desc="生成支持自定义颜色的高清二维码。" icon="🔳" />
-      <ToolCard href="/zh/text-diff" title="文本对比" desc="对比两段文本并高亮差异。" icon="⚖️" />
-      <ToolCard href="/zh/markdown-editor" title="Markdown 编辑器" desc="实时预览 Markdown 并导出网页。" icon="📄" />
+      <ToolCard href="/zh/json-formatter" title="JSON 格式化" desc="瞬间格式化并校验 JSON。" icon="Braces" />
+      <ToolCard href="/zh/base64" title="Base64 编解码" desc="文本与 Base64 互转。" icon="Binary" />
+      <ToolCard href="/zh/uuid-generator" title="UUID 生成器" desc="随机生成 UUID v4 值。" icon="Fingerprint" />
+      <ToolCard href="/zh/timestamp" title="时间戳转换" desc="把时间戳转换为日期。" icon="Clock" />
+      <ToolCard href="/zh/url-encode" title="URL 编解码" desc="对 URL 进行编码或解码。" icon="Link" />
+      <ToolCard href="/zh/password-generator" title="密码生成器" desc="生成高强度安全随机密码。" icon="Key" />
+      <ToolCard href="/zh/qr-generator" title="二维码生成器" desc="生成高清自定义二维码。" icon="QrCode" />
+      <ToolCard href="/zh/word-counter" title="字数统计" desc="统计字数、词频和阅读时间。" icon="FileText" />
+      <ToolCard href="/zh/markdown-editor" title="Markdown 编辑器" desc="实时预览并导出网页。" icon="FileDown" />
+      <ToolCard href="/zh/text-diff" title="文本对比" desc="对比两段文本并高亮差异。" icon="Code2" />
+      <ToolCard href="/zh/color-converter" title="颜色转换" desc="HEX, RGB, HSL 互转与调色板。" icon="SwatchBook" />
+      <ToolCard href="/zh/cron-generator" title="Cron 生成器" desc="可视化生成定时任务表达式。" icon="Timer" />
+      <ToolCard href="/zh/regex-tester" title="正则测试" desc="实时测试正则表达式并高亮结果。" icon="Search" />
+      <ToolCard href="/zh/hash-generator" title="Hash 生成器" desc="实时生成 MD5, SHA256 等哈希值。" icon="Fingerprint" />
+      <ToolCard href="/zh/aes-encryptor" title="AES 加密解密" desc="军用级文本加密，保护绝对隐私。" icon="Lock" />
+      <ToolCard href="/zh/password-strength" title="密码强度检测" desc="预估密码破解时间与安全评估。" icon="ShieldCheck" />
     </div>
   </main>
   <Footer lang="zh" />

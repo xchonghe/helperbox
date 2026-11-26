@@ -1,9 +1,13 @@
 @import "tailwindcss";
 
-/* 让 dark: 类名跟随 html 上的 .dark 类切换，而不是跟随系统 */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* 全站基础字体和背景 */
 body {
-  @apply bg-white text-gray-900 antialiased dark:bg-gray-950 dark:text-gray-100;
+  @apply bg-white text-gray-900 antialiased dark:bg-[#0a0a0a] dark:text-gray-100;
+  /* 强制使用 Inter 字体 */
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+/* 告诉浏览器在深色模式下使用深色原生控件（日历图标、滚动条等） */
+html.dark {
+  color-scheme: dark;
 }
